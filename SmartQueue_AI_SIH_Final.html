@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartQueue AI — Stop Waiting. Start Living.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+
+<link rel="stylesheet" href="SmartQueue_AI_SIH.css">
+</head>
+<body>
+ 
+<!-- LOADER -->
+<div id="loader" class="loader-overlay">
+  <div class="loader-content">
+    <div class="loader-logo">
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" stroke="url(#lg1)" stroke-width="2.5"/><path d="M16 24c0-4.418 3.582-8 8-8s8 3.582 8 8-3.582 8-8 8" stroke="url(#lg1)" stroke-width="2.5" stroke-linecap="round"/><circle cx="24" cy="24" r="3" fill="url(#lg1)"/><defs><linearGradient id="lg1" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse"><stop stop-color="#3B82F6"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs></svg>
+    </div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+    <p class="loader-text">Initializing AI Systems...</p>
+  </div>
+</div>
+ 
+<!-- PARTICLES BACKGROUND -->
+<canvas id="particles-canvas"></canvas>
+ 
+<!-- ===== LOGIN PAGE ===== -->
+<div id="page-login" class="page active">
+  <div class="auth-layout">
+    <div class="auth-left">
+      <div class="auth-brand">
+        <div class="brand-logo">
+          <svg width="32" height="32" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" stroke="url(#lg2)" stroke-width="2.5"/><path d="M16 24c0-4.418 3.582-8 8-8s8 3.582 8 8-3.582 8-8 8" stroke="url(#lg2)" stroke-width="2.5" stroke-linecap="round"/><circle cx="24" cy="24" r="3" fill="url(#lg2)"/><defs><linearGradient id="lg2" x1="4" y1="4" x2="44" y2="44"><stop stop-color="#3B82F6"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs></svg>
+          <span>SmartQueue AI</span>
+        </div>
+      </div>
+      <div class="auth-left-content">
+        <h1 class="auth-hero-title">Stop Waiting.<br><span class="gradient-text">Start Living.</span></h1>
+        <p class="auth-hero-sub">AI-powered smart hospital queue management. Predict your wait time to the minute.</p>
+        <div class="auth-stats">
+          <div class="stat-pill"><span class="stat-num" data-target="2.4">0</span><span>M+</span><small>Patients Served</small></div>
+          <div class="stat-pill"><span class="stat-num" data-target="98">0</span><span>%</span><small>Accuracy Rate</small></div>
+          <div class="stat-pill"><span class="stat-num" data-target="340">0</span><span>+</span><small>Hospitals</small></div>
+        </div>
+        <div class="floating-card fc1">
+          <div class="fc-icon">🏥</div>
+          <div><strong>Apollo Hospital</strong><br><small>Queue: 12 patients • ~24 min</small></div>
+        </div>
+        <div class="floating-card fc2">
+          <div class="fc-icon">⚡</div>
+          <div><strong>Your Token: #A047</strong><br><small>Est. wait: 18 minutes</small></div>
+        </div>
+        <div class="floating-card fc3">
+          <div class="fc-icon">🤖</div>
+          <div><strong>AI Prediction Active</strong><br><small>Updated 30s ago</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="auth-right">
+      <div class="auth-card glass-card">
+        <div class="auth-card-header">
+          <div class="lock-anim">
+            <svg id="lock-icon" width="40" height="40" viewBox="0 0 40 40" fill="none">
+              <rect x="8" y="18" width="24" height="16" rx="3" fill="url(#lockGrad)" opacity="0.9"/>
+              <path class="lock-shackle" d="M13 18v-5a7 7 0 0114 0v5" stroke="url(#lockGrad)" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="20" cy="26" r="2.5" fill="white"/>
+              <defs><linearGradient id="lockGrad" x1="8" y1="8" x2="32" y2="32"><stop stop-color="#3B82F6"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs>
+            </svg>
+          </div>
+          <h2>Welcome Back</h2>
+          <p>Sign in to your SmartQueue account</p>
+        </div>
+        <div id="login-error" class="alert alert-error hidden"></div>
+        <div id="login-lockout" class="alert alert-warning hidden">Too many attempts. Try again in <span id="lockout-timer">30</span>s</div>
+        <div class="form-group">
+          <label>Email or Phone Number</label>
+          <div class="input-wrap">
+            <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+            <input type="text" id="login-identifier" placeholder="you@email.com or +91..." class="form-input">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-wrap">
+            <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+            <input type="password" id="login-password" placeholder="Your password" class="form-input">
+            <button type="button" class="eye-toggle" onclick="togglePass('login-password', this)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="form-row">
+          <label class="checkbox-label"><input type="checkbox" id="remember-me"> <span>Remember me</span></label>
+          <button class="link-btn" onclick="showForgotPassword()">Forgot password?</button>
+        </div>
+        <button class="btn-primary" onclick="handleLogin()">
+          <span class="btn-text">Sign In Securely</span>
+          <span class="btn-loader hidden">
+            <svg class="spin" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+          </span>
+        </button>
+        <div class="divider"><span>OR</span></div>
+        <button class="btn-secondary" onclick="demoLogin()">🎭 Try Demo Account</button>
+        <p class="auth-switch">Don't have an account? <button class="link-btn bold" onclick="showPage('signup')">Create Account</button></p>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ===== SIGNUP PAGE ===== -->
+<div id="page-signup" class="page">
+  <div class="auth-layout">
+    <div class="auth-left">
+      <div class="auth-brand">
+        <div class="brand-logo">
+          <svg width="32" height="32" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" stroke="url(#lg3)" stroke-width="2.5"/><path d="M16 24c0-4.418 3.582-8 8-8s8 3.582 8 8-3.582 8-8 8" stroke="url(#lg3)" stroke-width="2.5" stroke-linecap="round"/><circle cx="24" cy="24" r="3" fill="url(#lg3)"/><defs><linearGradient id="lg3" x1="4" y1="4" x2="44" y2="44"><stop stop-color="#3B82F6"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs></svg>
+          <span>SmartQueue AI</span>
+        </div>
+      </div>
+      <div class="auth-left-content">
+        <h1 class="auth-hero-title">Join the Future<br>of <span class="gradient-text">Healthcare.</span></h1>
+        <p class="auth-hero-sub">Verified identity. Secure tokens. Zero waiting room chaos. All powered by AI.</p>
+        <div class="signup-features">
+          <div class="feat-item"><div class="feat-dot"></div><span>AI-powered queue prediction</span></div>
+          <div class="feat-item"><div class="feat-dot"></div><span>OCR document verification</span></div>
+          <div class="feat-item"><div class="feat-dot"></div><span>Real-time notifications</span></div>
+          <div class="feat-item"><div class="feat-dot"></div><span>Zero fraud, 100% verified</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="auth-right signup-right">
+      <div class="auth-card glass-card signup-card">
+        <div class="auth-card-header">
+          <h2>Create Account</h2>
+          <p>Get started with SmartQueue AI</p>
+        </div>
+        <div class="signup-steps">
+          <div class="step active" id="step-1-tab">1 Basic Info</div>
+          <div class="step-line"></div>
+          <div class="step" id="step-2-tab">2 Security</div>
+          <div class="step-line"></div>
+          <div class="step" id="step-3-tab">3 Verify ID</div>
+        </div>
+ 
+        <!-- Step 1 -->
+        <div id="signup-step-1">
+          <div class="form-group">
+            <label>Full Name</label>
+            <div class="input-wrap">
+              <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <input type="text" id="signup-name" placeholder="Dr. / Mr. / Ms. Full Name" class="form-input">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <div class="input-wrap">
+              <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+              <input type="email" id="signup-email" placeholder="you@email.com" class="form-input">
+              <button class="verify-badge hidden" id="email-verified-badge">✓</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <div class="input-wrap phone-wrap">
+              <span class="phone-prefix">+91</span>
+              <input type="tel" id="signup-phone" placeholder="9876543210" class="form-input phone-input">
+              <button class="btn-otp" onclick="sendOTP()">Send OTP</button>
+            </div>
+          </div>
+          <div class="form-group hidden" id="otp-group">
+            <label>Enter OTP</label>
+            <div class="otp-inputs">
+              <input type="text" maxlength="1" class="otp-box" oninput="otpInput(this,0)">
+              <input type="text" maxlength="1" class="otp-box" oninput="otpInput(this,1)">
+              <input type="text" maxlength="1" class="otp-box" oninput="otpInput(this,2)">
+              <input type="text" maxlength="1" class="otp-box" oninput="otpInput(this,3)">
+              <input type="text" maxlength="1" class="otp-box" oninput="otpInput(this,4)">
+              <input type="text" maxlength="1" class="otp-box" oninput="otpInput(this,5)">
+            </div>
+            <small id="otp-status"></small>
+          </div>
+          <button class="btn-primary" onclick="goToStep(2)">Continue →</button>
+        </div>
+ 
+        <!-- Step 2 -->
+        <div id="signup-step-2" class="hidden">
+          <div class="form-group">
+            <label>Create Password</label>
+            <div class="input-wrap">
+              <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+              <input type="password" id="signup-pass" placeholder="Create strong password" class="form-input" oninput="checkStrength(this.value)">
+              <button type="button" class="eye-toggle" onclick="togglePass('signup-pass', this)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            </div>
+            <div class="strength-meter">
+              <div class="strength-bar" id="strength-bar"></div>
+            </div>
+            <small id="strength-label" class="strength-text"></small>
+          </div>
+          <div class="form-group">
+            <label>Confirm Password</label>
+            <div class="input-wrap">
+              <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+              <input type="password" id="signup-confirm-pass" placeholder="Confirm password" class="form-input">
+              <button type="button" class="eye-toggle" onclick="togglePass('signup-confirm-pass', this)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            </div>
+          </div>
+          <div class="recaptcha-box">
+            <label class="checkbox-label">
+              <input type="checkbox" id="recaptcha-check">
+              <span>I'm not a robot</span>
+              <svg width="36" height="36" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" fill="none" stroke="#4285f4" stroke-width="2"/><path d="M10 18l5 5 11-11" stroke="#34a853" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+            </label>
+          </div>
+          <div class="btn-row">
+            <button class="btn-secondary" onclick="goToStep(1)">← Back</button>
+            <button class="btn-primary" onclick="goToStep(3)">Continue →</button>
+          </div>
+        </div>
+ 
+        <!-- Step 3: ID Verification -->
+        <div id="signup-step-3" class="hidden">
+          <div class="form-group">
+            <label>ID Proof Type</label>
+            <div class="input-wrap">
+              <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+              <select id="id-type" class="form-input">
+                <option value="">Select ID Type</option>
+                <option>Aadhaar Card</option>
+                <option>PAN Card</option>
+                <option>Driving License</option>
+                <option>Voter ID Card</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Document ID Number</label>
+            <div class="input-wrap">
+              <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <input type="text" id="doc-number" placeholder="e.g. 1234 5678 9012" class="form-input" style="font-family:'JetBrains Mono',monospace;letter-spacing:2px">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Upload Document</label>
+            <div class="upload-zone" id="upload-zone" onclick="document.getElementById('doc-file').click()" ondragover="event.preventDefault();this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="handleDrop(event)">
+              <input type="file" id="doc-file" accept="image/*,.pdf" hidden onchange="handleDocUpload(event)">
+              <div class="upload-icon">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </div>
+              <p>Drop document here or <strong>browse</strong></p>
+              <small>JPG, PNG, PDF — Max 5MB</small>
+            </div>
+            <div id="ocr-progress" class="hidden">
+              <div class="ocr-scanner">
+                <div class="scan-line"></div>
+                <div class="scan-overlay"></div>
+                <img id="doc-preview" src="" alt="Document preview">
+              </div>
+              <p class="ocr-status" id="ocr-status">🔍 Scanning document with AI OCR...</p>
+            </div>
+            <div id="verification-result" class="hidden"></div>
+          </div>
+          <div class="btn-row">
+            <button class="btn-secondary" onclick="goToStep(2)">← Back</button>
+            <button class="btn-primary" id="create-account-btn" onclick="createAccount()">Create Account 🚀</button>
+          </div>
+          <p class="auth-switch">Already have an account? <button class="link-btn bold" onclick="showPage('login')">Login</button></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ===== MAIN DASHBOARD ===== -->
+<div id="page-dashboard" class="page">
+ 
+  <!-- NAVBAR -->
+  <nav class="navbar glass-nav" id="main-nav">
+    <div class="nav-container">
+      <div class="brand-logo nav-brand">
+        <svg width="28" height="28" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" stroke="url(#lg4)" stroke-width="2.5"/><path d="M16 24c0-4.418 3.582-8 8-8s8 3.582 8 8-3.582 8-8 8" stroke="url(#lg4)" stroke-width="2.5" stroke-linecap="round"/><circle cx="24" cy="24" r="3" fill="url(#lg4)"/><defs><linearGradient id="lg4" x1="4" y1="4" x2="44" y2="44"><stop stop-color="#3B82F6"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs></svg>
+        <span>SmartQueue AI</span>
+      </div>
+      <div class="nav-links" id="nav-links">
+        <a href="#hero" class="nav-link active">Home</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="#live-queue" class="nav-link">Live Queue</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#hospitals" class="nav-link">Hospitals</a>
+        <a href="#health-analytics" class="nav-link">Analytics</a>
+        <a href="#bed-tracker" class="nav-link">Beds</a>
+        <button class="nav-link nav-link-btn" onclick="openRiskPredictor()">🧠 Risk AI</button>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode">
+          <svg id="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="hidden"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </button>
+        <button class="nav-profile" onclick="showPanel('patient')">
+          <div class="avatar-circle" id="nav-avatar">P</div>
+          <span id="nav-username">Patient</span>
+        </button>
+        <button class="btn-nav-cta" onclick="openBooking()">Book Token</button>
+        <button class="btn-logout" onclick="logout()">Logout</button>
+        <button class="hamburger" onclick="toggleMobileMenu()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+ 
+  <!-- HERO SECTION -->
+  <section class="hero-section" id="hero">
+    <div class="hero-grid">
+      <div class="hero-left">
+        <div class="hero-badge"><span class="pulse-dot"></span> AI System Active · 2,847 patients today</div>
+        <h1 class="hero-title">Stop Waiting.<br><span class="gradient-text">Start Living.</span></h1>
+        <p class="hero-desc">Our AI predicts your hospital wait time with 98% accuracy. Book a token, get real-time updates, and walk in exactly when it's your turn.</p>
+        <div class="hero-cta">
+          <button class="btn-primary btn-lg" onclick="openBooking()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Book a Token
+          </button>
+          <button class="btn-ghost btn-lg" onclick="scrollTo('#how-it-works')">
+            How It Works
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+        <div class="trust-badges">
+          <span>🔒 HIPAA Compliant</span>
+          <span>⚡ Real-time</span>
+          <span>🤖 AI Powered</span>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="live-card glass-card">
+          <div class="live-card-header">
+            <span class="live-badge"><span class="pulse-dot"></span> LIVE</span>
+            <h3>Queue Status</h3>
+          </div>
+          <div class="form-group">
+            <label>Hospital</label>
+            <select class="form-input" id="hero-hospital" onchange="updateLiveCard()">
+              <option value="apollo">Apollo Hospital</option>
+              <option value="max">Max Healthcare</option>
+              <option value="fortis">Fortis Hospital</option>
+              <option value="aiims">AIIMS Delhi</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Department</label>
+            <select class="form-input" id="hero-dept" onchange="updateLiveCard()">
+              <option>General Medicine</option>
+              <option>Cardiology</option>
+              <option>Orthopedics</option>
+              <option>Neurology</option>
+              <option>Pediatrics</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Doctor</label>
+            <select class="form-input" id="hero-doctor" onchange="updateLiveCard()">
+              <option>Dr. Priya Sharma</option>
+              <option>Dr. Ravi Kumar</option>
+              <option>Dr. Anjali Singh</option>
+            </select>
+          </div>
+          <div class="queue-stats-grid">
+            <div class="q-stat">
+              <div class="q-val" id="current-token">A041</div>
+              <div class="q-label">Current Token</div>
+            </div>
+            <div class="q-stat highlight">
+              <div class="q-val" id="your-token">A047</div>
+              <div class="q-label">Your Token</div>
+            </div>
+            <div class="q-stat">
+              <div class="q-val" id="patients-ahead">6</div>
+              <div class="q-label">Patients Ahead</div>
+            </div>
+            <div class="q-stat">
+              <div class="q-val" id="wait-time">~24 min</div>
+              <div class="q-label">Est. Wait</div>
+            </div>
+          </div>
+          <div class="ai-confidence">
+            <div class="conf-label">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              AI Confidence
+            </div>
+            <div class="conf-bar"><div class="conf-fill" style="width:96%"></div></div>
+            <span>96%</span>
+          </div>
+          <div class="update-timer">🔄 Updates in <span id="update-countdown">30</span>s</div>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- HOW IT WORKS -->
+  <section class="section" id="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">PROCESS</div>
+        <h2 class="section-title">How SmartQueue <span class="gradient-text">Works</span></h2>
+        <p class="section-sub">From booking to consultation in 4 simple steps</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card glass-card">
+          <div class="step-num">01</div>
+          <div class="step-icon">📋</div>
+          <h3>Book Your Token</h3>
+          <p>Select hospital, department, doctor, and time slot. AI instantly generates your smart token.</p>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-card glass-card">
+          <div class="step-num">02</div>
+          <div class="step-icon">🤖</div>
+          <h3>AI Tracks Queue</h3>
+          <p>Our AI monitors real-time queue movements, doctor delays, and emergency interruptions.</p>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-card glass-card">
+          <div class="step-num">03</div>
+          <div class="step-icon">🔔</div>
+          <h3>Get Notified</h3>
+          <p>Receive smart reminders 20 minutes before your turn. No more anxious waiting rooms.</p>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-card glass-card">
+          <div class="step-num">04</div>
+          <div class="step-icon">✅</div>
+          <h3>Walk In On Time</h3>
+          <p>Arrive exactly when it's your turn. Zero wait, zero stress. Just quality healthcare.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- LIVE QUEUE SECTION -->
+  <section class="section bg-gradient-subtle" id="live-queue">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">REAL-TIME</div>
+        <h2 class="section-title">Live Queue <span class="gradient-text">Dashboard</span></h2>
+      </div>
+      <div class="queue-dashboard">
+        <div class="queue-controls glass-card">
+          <select class="form-input" id="queue-hospital-filter" onchange="renderQueueBoard()">
+            <option value="apollo">Apollo Hospital</option>
+            <option value="max">Max Healthcare</option>
+            <option value="fortis">Fortis Hospital</option>
+          </select>
+          <select class="form-input" id="queue-dept-filter" onchange="renderQueueBoard()">
+            <option>All Departments</option>
+            <option>General Medicine</option>
+            <option>Cardiology</option>
+            <option>Orthopedics</option>
+          </select>
+          <div class="live-indicator"><span class="pulse-dot"></span> Live</div>
+        </div>
+        <div class="queue-board" id="queue-board"></div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- FEATURES -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">CAPABILITIES</div>
+        <h2 class="section-title">Everything You <span class="gradient-text">Need</span></h2>
+      </div>
+      <div class="features-grid">
+        <div class="feat-card glass-card large">
+          <div class="feat-card-icon">🧠</div>
+          <h3>AI Wait Prediction</h3>
+          <p>Machine learning models trained on millions of hospital records predict wait times to the minute with 98% accuracy.</p>
+          <div class="feat-stat">98% accuracy</div>
+        </div>
+        <div class="feat-card glass-card">
+          <div class="feat-card-icon">🔍</div>
+          <h3>OCR Verification</h3>
+          <p>Automatic document scanning and ID number matching prevents fraud.</p>
+        </div>
+        <div class="feat-card glass-card">
+          <div class="feat-card-icon">🔔</div>
+          <h3>Smart Reminders</h3>
+          <p>Get notified exactly 20 minutes before your appointment.</p>
+        </div>
+        <div class="feat-card glass-card">
+          <div class="feat-card-icon">🏥</div>
+          <h3>Multi-Hospital</h3>
+          <p>Access 340+ hospitals across 50+ cities from one platform.</p>
+        </div>
+        <div class="feat-card glass-card">
+          <div class="feat-card-icon">📱</div>
+          <h3>QR Tokens</h3>
+          <p>Scan QR code at hospital to check in instantly — no paper needed.</p>
+        </div>
+        <div class="feat-card glass-card large">
+          <div class="feat-card-icon">🛡️</div>
+          <h3>Enterprise Security</h3>
+          <p>JWT authentication, encrypted storage, AI fraud detection, and HIPAA compliance ensure your data is always safe.</p>
+          <div class="feat-stat">HIPAA Compliant</div>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- HOSPITALS -->
+  <section class="section" id="hospitals">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">NETWORK</div>
+        <h2 class="section-title">Partner <span class="gradient-text">Hospitals</span></h2>
+      </div>
+      <div class="hospital-grid" id="hospital-grid"></div>
+    </div>
+  </section>
+ 
+
+  <!-- ===== SIH: POPULATION HEALTH ANALYTICS ===== -->
+  <section class="section sih-analytics-section" id="health-analytics">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag sih-tag">SIH 2024 · INNOVATION</div>
+        <h2 class="section-title">Population Health <span class="gradient-text">Analytics</span></h2>
+        <p class="section-sub">Real-time insights into growing healthcare demands, disease trends, and regional patient load — addressing the SIH problem statement directly.</p>
+      </div>
+
+      <!-- City Heatmap Row -->
+      <div class="analytics-top-row">
+        <div class="glass-card analytics-card-wide">
+          <div class="analytics-card-header">
+            <div>
+              <h3>🗺️ City-wise Patient Load Heatmap</h3>
+              <p class="analytics-sub">Live distribution of patient demand across major cities</p>
+            </div>
+            <div class="analytics-controls">
+              <select class="form-input form-input-sm" id="heatmap-filter" onchange="renderHeatmap()">
+                <option value="all">All Conditions</option>
+                <option value="cardiac">Cardiac</option>
+                <option value="respiratory">Respiratory</option>
+                <option value="orthopedic">Orthopedic</option>
+              </select>
+              <span class="live-dot-label"><span class="pulse-dot"></span>Live</span>
+            </div>
+          </div>
+          <div class="heatmap-grid" id="heatmap-grid"></div>
+          <div class="heatmap-legend">
+            <span class="legend-item low">Low</span>
+            <div class="legend-bar"></div>
+            <span class="legend-item high">Critical</span>
+          </div>
+        </div>
+
+        <div class="glass-card analytics-card-narrow">
+          <h3>📊 Hospital Capacity vs Demand</h3>
+          <p class="analytics-sub">Beds available vs occupied across network</p>
+          <div id="capacity-chart"></div>
+          <div class="capacity-summary">
+            <div class="cap-stat"><span id="cap-total">0</span><small>Total Beds</small></div>
+            <div class="cap-stat critical"><span id="cap-occupied">0</span><small>Occupied</small></div>
+            <div class="cap-stat available"><span id="cap-available">0</span><small>Available</small></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Disease Trend & Population Growth Row -->
+      <div class="analytics-bottom-row">
+        <div class="glass-card analytics-card-medium">
+          <div class="analytics-card-header">
+            <div>
+              <h3>📈 Disease Outbreak Trends</h3>
+              <p class="analytics-sub">Monthly trend by region · Last 6 months</p>
+            </div>
+            <select class="form-input form-input-sm" id="disease-filter" onchange="renderDiseaseTrend()">
+              <option value="all">All Diseases</option>
+              <option value="dengue">Dengue</option>
+              <option value="flu">Influenza</option>
+              <option value="tb">Tuberculosis</option>
+              <option value="malaria">Malaria</option>
+            </select>
+          </div>
+          <div class="trend-chart-wrap" id="disease-trend-chart"></div>
+        </div>
+
+        <div class="glass-card analytics-card-medium">
+          <h3>👥 Growing Population Impact</h3>
+          <p class="analytics-sub">Projected healthcare demand vs current capacity</p>
+          <div class="population-bars" id="population-bars"></div>
+          <div class="population-insight glass-card">
+            <span class="insight-icon">💡</span>
+            <span id="population-insight-text">Analysing trends...</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIH Innovation KPIs -->
+      <div class="sih-kpi-row">
+        <div class="sih-kpi glass-card">
+          <div class="sih-kpi-icon">🚀</div>
+          <div class="sih-kpi-num" id="kpi-efficiency">0%</div>
+          <div class="sih-kpi-label">Queue Efficiency Gain</div>
+        </div>
+        <div class="sih-kpi glass-card">
+          <div class="sih-kpi-icon">💊</div>
+          <div class="sih-kpi-num" id="kpi-early">0</div>
+          <div class="sih-kpi-label">Early Risk Detections</div>
+        </div>
+        <div class="sih-kpi glass-card">
+          <div class="sih-kpi-icon">🏙️</div>
+          <div class="sih-kpi-num" id="kpi-cities">0</div>
+          <div class="sih-kpi-label">Cities Monitored</div>
+        </div>
+        <div class="sih-kpi glass-card">
+          <div class="sih-kpi-icon">⚡</div>
+          <div class="sih-kpi-num" id="kpi-response">0s</div>
+          <div class="sih-kpi-label">Avg Alert Response</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SIH: SMART BED TRACKER ===== -->
+  <section class="section bg-gradient-subtle" id="bed-tracker">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag sih-tag">SMART RESOURCE MANAGEMENT</div>
+        <h2 class="section-title">Smart Bed & Resource <span class="gradient-text">Availability</span></h2>
+        <p class="section-sub">Real-time tracking of bed availability, ICU capacity, ventilators, and medical resources across all partner hospitals.</p>
+      </div>
+
+      <div class="bed-controls glass-card">
+        <select class="form-input" id="bed-hospital-filter" onchange="renderBedTracker()">
+          <option value="all">All Hospitals</option>
+          <option value="apollo">Apollo Hospital</option>
+          <option value="max">Max Healthcare</option>
+          <option value="fortis">Fortis Hospital</option>
+          <option value="aiims">AIIMS Delhi</option>
+          <option value="medanta">Medanta Medicity</option>
+        </select>
+        <select class="form-input" id="bed-type-filter" onchange="renderBedTracker()">
+          <option value="all">All Bed Types</option>
+          <option value="general">General Ward</option>
+          <option value="icu">ICU</option>
+          <option value="emergency">Emergency</option>
+          <option value="ot">Operation Theatre</option>
+        </select>
+        <div class="live-indicator"><span class="pulse-dot"></span> Live · Updates every 60s</div>
+        <button class="btn-sm btn-primary" style="width:auto" onclick="renderBedTracker()">🔄 Refresh</button>
+      </div>
+
+      <div class="bed-summary-row" id="bed-summary-row"></div>
+      <div class="bed-grid" id="bed-grid"></div>
+    </div>
+  </section>
+
+  <!-- STATS COUNTER -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-number" data-target="2400000">0</div>
+          <div class="stat-label">Patients Served</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-target="340">0</div>
+          <div class="stat-label">Partner Hospitals</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-target="98">0</div>
+          <div class="stat-label">% AI Accuracy</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-target="72">0</div>
+          <div class="stat-label">Min Avg Wait Saved</div>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo footer-brand">
+            <svg width="24" height="24" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" stroke="url(#lg5)" stroke-width="2.5"/><path d="M16 24c0-4.418 3.582-8 8-8s8 3.582 8 8-3.582 8-8 8" stroke="url(#lg5)" stroke-width="2.5" stroke-linecap="round"/><circle cx="24" cy="24" r="3" fill="url(#lg5)"/><defs><linearGradient id="lg5" x1="4" y1="4" x2="44" y2="44"><stop stop-color="#3B82F6"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs></svg>
+            <span>SmartQueue AI</span>
+          </div>
+          <p class="footer-desc">AI-powered hospital queue management. Designed for the future of healthcare.</p>
+        </div>
+        <div>
+          <h4>Product</h4>
+          <ul><li><a href="#">Features</a></li><li><a href="#">Hospitals</a></li><li><a href="#">Pricing</a></li><li><a href="#">API</a></li></ul>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul><li><a href="#">About</a></li><li><a href="#">Blog</a></li><li><a href="#">Careers</a></li><li><a href="#">Contact</a></li></ul>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li><li><a href="#">HIPAA Notice</a></li></ul>
+        </div>
+      </div>
+      <div class="footer-bottom"><p>© 2025 SmartQueue AI. All rights reserved.</p></div>
+    </div>
+  </footer>
+</div>
+ 
+<!-- ===== BOOKING MODAL ===== -->
+<div id="booking-modal" class="modal-overlay hidden" onclick="closeModal(event)">
+  <div class="modal-card glass-card" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h2>📋 Book Appointment</h2>
+      <button class="modal-close" onclick="closeBooking()">✕</button>
+    </div>
+    <div id="booking-form">
+      <div class="booking-steps">
+        <div class="bstep active" id="bstep-1">Hospital</div>
+        <div class="bstep-line"></div>
+        <div class="bstep" id="bstep-2">Doctor</div>
+        <div class="bstep-line"></div>
+        <div class="bstep" id="bstep-3">Schedule</div>
+        <div class="bstep-line"></div>
+        <div class="bstep" id="bstep-4">Confirm</div>
+      </div>
+ 
+      <div id="bstep-content-1">
+        <div class="form-group">
+          <label>Select Hospital</label>
+          <div class="hospital-selector" id="hospital-selector"></div>
+        </div>
+        <div class="form-group">
+          <label>Select Department</label>
+          <select class="form-input" id="book-dept">
+            <option>General Medicine</option>
+            <option>Cardiology</option>
+            <option>Orthopedics</option>
+            <option>Neurology</option>
+            <option>Pediatrics</option>
+            <option>Dermatology</option>
+            <option>ENT</option>
+          </select>
+        </div>
+        <button class="btn-primary" onclick="goBookingStep(2)">Next →</button>
+      </div>
+ 
+      <div id="bstep-content-2" class="hidden">
+        <div class="doctors-grid" id="doctors-grid"></div>
+        <div class="btn-row">
+          <button class="btn-secondary" onclick="goBookingStep(1)">← Back</button>
+          <button class="btn-primary" onclick="goBookingStep(3)">Next →</button>
+        </div>
+      </div>
+ 
+      <div id="bstep-content-3" class="hidden">
+        <div class="form-group">
+          <label>Select Date</label>
+          <input type="date" class="form-input" id="book-date" min="">
+        </div>
+        <div class="form-group">
+          <label>Select Time Slot</label>
+          <div class="time-slots" id="time-slots"></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn-secondary" onclick="goBookingStep(2)">← Back</button>
+          <button class="btn-primary" onclick="goBookingStep(4)">Review →</button>
+        </div>
+      </div>
+ 
+      <div id="bstep-content-4" class="hidden">
+        <div class="booking-summary glass-card">
+          <h3>Appointment Summary</h3>
+          <div id="summary-details"></div>
+          <div class="ai-prediction-box">
+            <div class="ai-pred-header">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              AI Wait Time Prediction
+            </div>
+            <div class="wait-display">
+              <span class="wait-num" id="predicted-wait">--</span>
+              <span class="wait-unit">minutes</span>
+            </div>
+            <div class="consult-start-row">
+              🕐 AI Predicted Consult Starts at: <strong id="consult-start-time">--:--</strong>
+            </div>
+            <div class="prediction-factors" id="prediction-factors"></div>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn-secondary" onclick="goBookingStep(3)">← Back</button>
+          <button class="btn-primary btn-success" onclick="confirmBooking()">
+            ✅ Confirm & Get Token
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- TOKEN SUCCESS MODAL -->
+<div id="token-modal" class="modal-overlay hidden" onclick="closeModal(event)">
+  <div class="modal-card glass-card token-card" onclick="event.stopPropagation()">
+    <div class="token-success">
+      <div class="token-anim">
+        <div class="token-circle">
+          <div class="token-check">✓</div>
+        </div>
+      </div>
+      <h2>Token Booked!</h2>
+      <div class="your-token-display" id="your-token-display">A047</div>
+      <div class="token-details" id="token-details"></div>
+      <div class="qr-code" id="qr-code"></div>
+      <p class="token-note">📱 Notification set for 20 minutes before your turn</p>
+      <button class="btn-primary" onclick="closeTokenModal()">Go to Dashboard</button>
+    </div>
+  </div>
+</div>
+ 
+<!-- ===== PATIENT PANEL ===== -->
+<div id="panel-patient" class="side-panel hidden">
+  <div class="panel-overlay" onclick="closePanel()"></div>
+  <div class="panel-content glass-card">
+    <div class="panel-header">
+      <h2>Patient Dashboard</h2>
+      <button class="modal-close" onclick="closePanel()">✕</button>
+    </div>
+    <div class="panel-nav">
+      <button class="panel-tab active" onclick="switchPanelTab('appointments')">Appointments</button>
+      <button class="panel-tab" onclick="switchPanelTab('queue')">Live Queue</button>
+      <button class="panel-tab" onclick="switchPanelTab('notifications')">Notifications</button>
+      <button class="panel-tab" onclick="switchPanelTab('profile')">Profile</button>
+    </div>
+    <div id="panel-tab-appointments" class="panel-tab-content">
+      <h3>Upcoming Appointments</h3>
+      <div id="my-appointments"></div>
+    </div>
+    <div id="panel-tab-queue" class="panel-tab-content hidden">
+      <h3>Live Queue Tracking</h3>
+      <div id="my-live-queue"></div>
+    </div>
+    <div id="panel-tab-notifications" class="panel-tab-content hidden">
+      <h3>Notification Center</h3>
+      <div id="notifications-list"></div>
+    </div>
+    <div id="panel-tab-profile" class="panel-tab-content hidden">
+      <h3>Profile Settings</h3>
+      <div class="profile-view" id="profile-view"></div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ===== ADMIN PANEL ===== -->
+<div id="panel-admin" class="side-panel hidden">
+  <div class="panel-overlay" onclick="closePanel()"></div>
+  <div class="panel-content panel-content-wide glass-card">
+    <div class="panel-header">
+      <h2>⚙️ Admin Dashboard</h2>
+      <button class="modal-close" onclick="closePanel()">✕</button>
+    </div>
+    <div class="admin-grid">
+      <div class="admin-stats-row">
+        <div class="admin-stat glass-card">
+          <div class="adm-icon">👥</div>
+          <div class="adm-num" id="adm-patients">1,247</div>
+          <div class="adm-label">Patients Today</div>
+        </div>
+        <div class="admin-stat glass-card">
+          <div class="adm-icon">📅</div>
+          <div class="adm-num" id="adm-appointments">342</div>
+          <div class="adm-label">Appointments</div>
+        </div>
+        <div class="admin-stat glass-card">
+          <div class="adm-icon">⏱️</div>
+          <div class="adm-num" id="adm-wait">23 min</div>
+          <div class="adm-label">Avg Wait Time</div>
+        </div>
+        <div class="admin-stat glass-card">
+          <div class="adm-icon">🎯</div>
+          <div class="adm-num" id="adm-satisfaction">94%</div>
+          <div class="adm-label">Satisfaction</div>
+        </div>
+      </div>
+      <div class="admin-main-area">
+        <div class="admin-queue-mgmt glass-card">
+          <h3>Live Queue Management</h3>
+          <div id="admin-queue-table"></div>
+        </div>
+        <div class="admin-side-col">
+          <div class="admin-doctor-list glass-card">
+            <div class="flex-between">
+              <h3>Doctors</h3>
+              <button class="btn-sm" onclick="addDoctorPrompt()">+ Add</button>
+            </div>
+            <div id="admin-doctors"></div>
+          </div>
+          <div class="admin-absent-card glass-card">
+            <div class="flex-between" style="margin-bottom:12px">
+              <h3>🔴 Absent Doctors</h3>
+              <span id="absent-count-badge" class="absent-count-badge">0</span>
+            </div>
+            <div id="admin-absent-list"></div>
+          </div>
+          <div class="admin-alerts glass-card">
+            <h3>🚨 Alerts</h3>
+            <div id="admin-alerts-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+
+<!-- ===== AI HEALTH RISK PREDICTOR MODAL ===== -->
+<div id="risk-modal" class="modal-overlay hidden" onclick="closeRiskModal(event)">
+  <div class="modal-card glass-card risk-modal-card" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h2>🧠 AI Health Risk Predictor</h2>
+      <button class="modal-close" onclick="closeRiskModal()">✕</button>
+    </div>
+    <div class="risk-modal-body">
+      <div class="risk-intro glass-card">
+        <span class="risk-intro-icon">🤖</span>
+        <div>
+          <strong>SIH Innovation · Cutting-edge AI Diagnostics</strong>
+          <p>Enter your health data below. Our AI model analyses symptoms, vitals, and history to predict health risk levels and recommend the right specialist.</p>
+        </div>
+      </div>
+
+      <!-- Step 1: Personal Info -->
+      <div id="risk-step-1" class="risk-step">
+        <h3 class="risk-step-title">Step 1 — Personal Information</h3>
+        <div class="risk-form-grid">
+          <div class="form-group">
+            <label>Full Name <span class="req">*</span></label>
+            <div class="input-wrap">
+              <input type="text" id="risk-name" class="form-input" placeholder="Your full name" style="padding-left:14px">
+            </div>
+            <span class="field-error hidden" id="err-risk-name">Name is required</span>
+          </div>
+          <div class="form-group">
+            <label>Age <span class="req">*</span></label>
+            <div class="input-wrap">
+              <input type="number" id="risk-age" class="form-input" placeholder="e.g. 35" min="1" max="120" style="padding-left:14px">
+            </div>
+            <span class="field-error hidden" id="err-risk-age">Enter a valid age (1–120)</span>
+          </div>
+          <div class="form-group">
+            <label>Gender <span class="req">*</span></label>
+            <select id="risk-gender" class="form-input">
+              <option value="">Select gender</option>
+              <option>Male</option><option>Female</option><option>Other</option>
+            </select>
+            <span class="field-error hidden" id="err-risk-gender">Please select gender</span>
+          </div>
+          <div class="form-group">
+            <label>Weight (kg) <span class="req">*</span></label>
+            <div class="input-wrap">
+              <input type="number" id="risk-weight" class="form-input" placeholder="e.g. 70" min="1" max="300" style="padding-left:14px">
+            </div>
+            <span class="field-error hidden" id="err-risk-weight">Enter valid weight (1–300 kg)</span>
+          </div>
+          <div class="form-group">
+            <label>Blood Pressure (systolic) <span class="req">*</span></label>
+            <div class="input-wrap">
+              <input type="number" id="risk-bp" class="form-input" placeholder="e.g. 120" min="60" max="250" style="padding-left:14px">
+            </div>
+            <span class="field-error hidden" id="err-risk-bp">Enter valid BP (60–250 mmHg)</span>
+          </div>
+          <div class="form-group">
+            <label>Blood Sugar (mg/dL)</label>
+            <div class="input-wrap">
+              <input type="number" id="risk-sugar" class="form-input" placeholder="e.g. 90" min="40" max="600" style="padding-left:14px">
+            </div>
+            <span class="field-error hidden" id="err-risk-sugar">Enter valid blood sugar (40–600)</span>
+          </div>
+        </div>
+        <button class="btn-primary" onclick="riskNextStep(2)">Continue →</button>
+      </div>
+
+      <!-- Step 2: Symptoms -->
+      <div id="risk-step-2" class="risk-step hidden">
+        <h3 class="risk-step-title">Step 2 — Symptoms & History</h3>
+        <div class="form-group">
+          <label>Current Symptoms <span class="req">*</span> <small>(select all that apply)</small></label>
+          <div class="symptom-grid" id="symptom-grid">
+            <label class="symptom-chip"><input type="checkbox" value="chest_pain"> Chest Pain</label>
+            <label class="symptom-chip"><input type="checkbox" value="shortness_breath"> Shortness of Breath</label>
+            <label class="symptom-chip"><input type="checkbox" value="headache"> Severe Headache</label>
+            <label class="symptom-chip"><input type="checkbox" value="dizziness"> Dizziness</label>
+            <label class="symptom-chip"><input type="checkbox" value="fever"> Fever</label>
+            <label class="symptom-chip"><input type="checkbox" value="joint_pain"> Joint Pain</label>
+            <label class="symptom-chip"><input type="checkbox" value="fatigue"> Chronic Fatigue</label>
+            <label class="symptom-chip"><input type="checkbox" value="vision"> Vision Problems</label>
+            <label class="symptom-chip"><input type="checkbox" value="nausea"> Nausea/Vomiting</label>
+            <label class="symptom-chip"><input type="checkbox" value="cough"> Persistent Cough</label>
+            <label class="symptom-chip"><input type="checkbox" value="swelling"> Swelling (feet/legs)</label>
+            <label class="symptom-chip"><input type="checkbox" value="none"> None of the above</label>
+          </div>
+          <span class="field-error hidden" id="err-risk-symptoms">Please select at least one symptom</span>
+        </div>
+        <div class="form-group">
+          <label>Pre-existing Conditions</label>
+          <div class="symptom-grid">
+            <label class="symptom-chip hist"><input type="checkbox" value="diabetes"> Diabetes</label>
+            <label class="symptom-chip hist"><input type="checkbox" value="hypertension"> Hypertension</label>
+            <label class="symptom-chip hist"><input type="checkbox" value="heart_disease"> Heart Disease</label>
+            <label class="symptom-chip hist"><input type="checkbox" value="asthma"> Asthma</label>
+            <label class="symptom-chip hist"><input type="checkbox" value="kidney"> Kidney Disease</label>
+            <label class="symptom-chip hist"><input type="checkbox" value="none_hist"> None</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Symptom Duration</label>
+          <select id="risk-duration" class="form-input">
+            <option value="">Select duration</option>
+            <option value="1">Less than 1 day</option>
+            <option value="3">1–3 days</option>
+            <option value="7">3–7 days</option>
+            <option value="14">1–2 weeks</option>
+            <option value="30">More than 2 weeks</option>
+          </select>
+        </div>
+        <div class="btn-row">
+          <button class="btn-secondary" onclick="riskNextStep(1)">← Back</button>
+          <button class="btn-primary" onclick="runAIRiskAnalysis()">🤖 Analyse Risk →</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Results -->
+      <div id="risk-step-3" class="risk-step hidden">
+        <div id="risk-analysing" class="risk-analysing">
+          <div class="ai-scan-anim">
+            <div class="ai-scan-ring"></div>
+            <div class="ai-scan-ring r2"></div>
+            <div class="ai-scan-ring r3"></div>
+            <span class="ai-scan-icon">🧠</span>
+          </div>
+          <p class="risk-analyse-text" id="risk-analyse-text">Initialising AI model...</p>
+        </div>
+        <div id="risk-result" class="hidden">
+          <div class="risk-result-header" id="risk-result-header"></div>
+          <div class="risk-result-grid">
+            <div class="glass-card risk-result-card">
+              <h4>📊 Risk Breakdown</h4>
+              <div id="risk-breakdown"></div>
+            </div>
+            <div class="glass-card risk-result-card">
+              <h4>👨‍⚕️ Recommended Specialist</h4>
+              <div id="risk-specialist"></div>
+              <button class="btn-primary" style="margin-top:16px" onclick="document.getElementById('risk-modal').classList.add('hidden'); openBooking();">
+                📋 Book Appointment Now
+              </button>
+            </div>
+          </div>
+          <div class="risk-disclaimer">⚠️ This AI prediction is for informational purposes only and does not replace professional medical advice. Please consult a licensed doctor.</div>
+        </div>
+        <div class="btn-row" id="risk-result-actions" style="margin-top:16px">
+          <button class="btn-secondary" onclick="resetRiskPredictor()">🔄 New Assessment</button>
+          <button class="btn-primary btn-success" onclick="closeRiskModal()">✓ Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NOTIFICATION TOAST -->
+<div id="toast-container"></div>
+ 
+<!-- CHATBOT -->
+<div id="chatbot-btn" class="chatbot-fab" onclick="toggleChatbot()">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+</div>
+<div id="chatbot-window" class="chatbot-window glass-card hidden">
+  <div class="chat-header">
+    <div class="chat-avatar">🤖</div>
+    <div><strong>SmartQueue AI</strong><br><small>Ask me anything</small></div>
+    <button onclick="toggleChatbot()">✕</button>
+  </div>
+  <div class="chat-messages" id="chat-messages">
+    <div class="chat-msg bot">Hi! I'm your SmartQueue assistant. How can I help you today?</div>
+  </div>
+  <div class="chat-input-row">
+    <input type="text" id="chat-input" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendChat()">
+    <button onclick="sendChat()" class="btn-primary btn-sm">Send</button>
+  </div>
+</div>
+ 
+
+
+
+
+
+<script src="SmartQueue_AI_SIH.js"></script>
+</body>
+</html>
